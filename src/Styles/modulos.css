@@ -1,0 +1,487 @@
+/* Estilos compartidos para módulos - FLEXIBLES */
+
+/* Variables globales */
+:root {
+  --cream: #fffce9; /* blanco cálido */
+  --cream-2: #ddd9ce; /* crema */
+  --soft-pink: #e3c1b4;
+  --pink-deep: #e3c1b4;
+  --pink-accent: #e3c1b4;
+  --wine: #610c27; /* vino principal */
+  --beige: #ac9c8d;
+  --pearl: #f5f3f2;
+  --text-dark: #050505;
+  --muted: rgba(172, 156, 141, 0.65);
+  --line: rgba(97, 12, 39, 0.06);
+  --card: #ffffff;
+  --shadow-soft: 0 8px 24px rgba(97, 12, 39, 0.06);
+  --input-bg: #fbfaf9;
+  --input-border: rgba(97, 12, 39, 0.08);
+  --header-bg: linear-gradient(135deg, var(--cream), var(--soft-pink));
+  --module-bg: rgba(255, 255, 255, 0.95);
+  --gold: #d4af37;
+}
+
+/* MÓDULO BASE - OCUPA TODO EL ANCHO DISPONIBLE */
+.module-root {
+  background: transparent; /* wrapper transparente, no crea franja */
+  backdrop-filter: none; /* no forzar blur en el wrapper */
+  border: 0; /* sin borde que genere línea */
+  overflow: visible;
+  box-shadow: none;
+  box-sizing: border-box;
+  min-height: auto; /* NO 100vh aquí */
+  margin: 0;
+  padding: 0; /* el padding se maneja dentro de module-header / module-list */
+}
+
+/* Header con fondo glassmorphism que ocupa todo el ancho */
+.module-header {
+  background: var(--header-bg);
+  padding: 28px 40px;
+  margin: 0;
+  border-bottom: 1px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 80px;
+}
+
+/* Efecto glassmorphism para el header */
+.module-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(227, 193, 180, 0.1) 50%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.module-header > * {
+  position: relative;
+  z-index: 2;
+}
+
+.module-header h1,
+.module-header h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+/* Acciones del header */
+.module-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* LISTA QUE USA TODO EL ANCHO DISPONIBLE */
+.module-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: calc(100vh - 120px); /* ocupa el resto de la altura */
+}
+
+/* Inventario: tabla compacta dentro de module-list */
+.inventory-container .module-list {
+  padding: 16px;
+  gap: 8px;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.inventory-table thead th {
+  padding: 8px 10px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+}
+.inventory-table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  vertical-align: middle;
+}
+.inventory-table tbody tr {
+  height: 42px;
+}
+
+/* Compact module-card list (used by Productos listing) */
+.module-list.compact {
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Small button variant for inline actions */
+.btn-small {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn-action {
+  background: transparent;
+  border: 1px solid var(--input-border);
+  color: var(--wine);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.btn-action:hover {
+  background: var(--soft-pink);
+  border-color: var(--wine);
+}
+
+/* Cards que ocupan su espacio completo */
+.module-card {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.22s ease;
+  padding: 20px;
+  min-height: 180px;
+}
+
+.module-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(97, 12, 39, 0.1);
+  border-color: var(--wine);
+}
+
+.module-body {
+  padding: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(248, 246, 244, 0.6)
+  );
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.module-body h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.module-meta {
+  display: flex;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.module-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* BOTONES MEJORADOS */
+.btn-primary {
+  background: linear-gradient(90deg, var(--wine), var(--beige));
+  color: var(--card);
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(97, 12, 39, 0.12);
+}
+
+.btn-ghost {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: var(--wine);
+}
+
+.btn-ghost:hover {
+  background: var(--soft-pink);
+  border-color: var(--wine);
+  color: var(--text-dark);
+}
+
+/* FORMULARIOS QUE OCUPAN TODO EL ANCHO */
+.module-form {
+  max-width: 900px; /* ancho cómodo para formularios */
+  margin: 24px auto; /* centra y deja espacio superior/inferior */
+  padding: 20px; /* padding más compacto */
+  background: var(--card); /* mantiene fondo de tarjeta */
+  border-radius: 12px; /* suaviza esquinas */
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--line);
+  box-sizing: border-box;
+  min-height: auto; /* no forzar altura de viewport */
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px; /* menos espacio entre columnas */
+  margin-bottom: 20px;
+}
+
+.module-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 1rem;
+}
+
+.module-form input,
+.module-form textarea,
+.module-form select {
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text-dark);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.module-form input:focus,
+.module-form textarea:focus,
+.module-form select:focus {
+  outline: none;
+  border-color: var(--wine);
+  box-shadow: 0 0 0 4px rgba(97, 12, 39, 0.06);
+  transform: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Estados vacíos que ocupan todo el espacio */
+.list-empty {
+  padding: 100px 40px;
+  text-align: center;
+  background: var(--cream-2);
+  border: 2px dashed var(--line);
+  color: var(--muted);
+  margin: 40px;
+  border-radius: 20px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Utilidades */
+.text-muted {
+  color: var(--muted);
+}
+.kv {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Responsive completo */
+@media (max-width: 1400px) {
+  .module-list {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    padding: 32px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .module-list {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 28px;
+  }
+
+  .module-header {
+    padding: 24px 32px;
+  }
+
+  .module-header h1,
+  .module-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .module-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .module-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px 24px;
+  }
+
+  .module-header h1,
+  .module-header h2 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .module-form {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .module-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .module-card {
+    min-height: 180px;
+  }
+
+  .module-body {
+    padding: 24px;
+  }
+
+  .module-header {
+    padding: 20px;
+  }
+
+  .module-header h1,
+  .module-header h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* ============================================================ */
+/* 📦 ESTILOS ESPECÍFICOS PARA PROVEEDORES */
+/* ============================================================ */
+
+/* Celda de proveedor con avatar */
+.proveedor-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.proveedor-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wine), var(--gold));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(97, 12, 39, 0.15);
+}
+
+.proveedor-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.proveedor-nombre {
+  font-weight: 500;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+/* Celda de contacto */
+.contact-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+.contact-cell svg {
+  color: var(--wine);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* Texto muted */
+.text-muted {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* Centrar texto */
+.text-center {
+  text-align: center;
+}
+
+/* Responsive para proveedores */
+@media (max-width: 768px) {
+  .proveedor-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .contact-cell {
+    font-size: 13px;
+  }
+
+  .contact-cell svg {
+    width: 14px;
+    height: 14px;
+  }
+}
